@@ -71,6 +71,10 @@ function renderAdmin() {
   if (!adminOk) return;
   const count = counts();
   $("#res").innerHTML = `<div>Confirmados<b>${count.confirmado}</b></div><div>Pendientes<b>${count.pendiente}</b></div><div>Disponibles<b>${count.disponible}</b></div><div>Recaudación<b>$${(count.confirmado * PRECIO).toLocaleString("es-AR")}</b></div>`;
+  const reserved = ids.filter(id => estadoDe(id) !== "disponible");
+  $("#reserved-numbers").innerHTML = reserved.length
+    ? reserved.map(id => `<div class="reserved-number ${estadoDe(id) === "confirmado" ? "confirmed" : ""}"><span class="number">${id}</span><small>${estadoDe(id) === "confirmado" ? "Confirmado" : "Reservado"}</small></div>`).join("")
+    : '<p class="empty">Todavía no hay números reservados.</p>';
   $("#message-count").textContent = mensajes.length;
   document.querySelectorAll("#afil .filter").forEach(button => button.classList.toggle("active", button.dataset.filter === adminFiltro));
 

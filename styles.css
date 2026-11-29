@@ -55,6 +55,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .summary div { padding: 10px; text-align: center; background: var(--surface); border: 1px solid var(--green); border-radius: 10px; }
 .summary b { display: block; color: var(--green); font: 900 1.45rem Orbitron, sans-serif; }
 .panel-card { padding: 16px; background: rgba(5,5,5,.9); border: 1px solid #303030; border-radius: 14px; }
+.reserved-panel { margin-bottom: 16px; }
+.reserved-numbers { display: flex; flex-wrap: wrap; gap: 8px; }
+.reserved-number { min-width: 58px; padding: 9px 8px; color: #fff; background: #1d1d1d; border: 1px solid #555; border-radius: 8px; text-align: center; }
+.reserved-number.confirmed { color: #000; background: var(--green); border-color: var(--green); }
+.reserved-number small { display: block; margin-top: 2px; font-size: .72rem; }
 .panel-title { display: flex; align-items: start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .panel-title h2 { font-size: 1.05rem; }
 .panel-title p { color: var(--muted); }
