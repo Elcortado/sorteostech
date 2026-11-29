@@ -10,8 +10,6 @@ const firebaseConfig = {
   messagingSenderId: "17926538351",
   appId: "1:17926538351:web:c5cc09a5e7aaf0e84df99a"
 };
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
 const ADMIN_UID = "4f3HfCiTvqdxM7fHCE9P6kDdxUw1";
 const PRECIO = 800;
 const MI_WHATSAPP = "5493624216834";
