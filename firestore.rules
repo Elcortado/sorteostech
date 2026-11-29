@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Opción recomendada: asignar el custom claim {admin: true} al usuario.
+    // Como alternativa rápida, reemplazá PEGAR_UID_ADMIN_AQUI por el UID del admin.
+    function isAdmin() {
+      return request.auth != null
+        && (request.auth.token.admin == true
+          || request.auth.uid == "AIzaSyCWgER1mTsX_JUPrztYOGIt03mDkd133nw");
+    }
+
+    function validNumberState(numberId) {
+      return request.resource.data.keys().hasOnly(["numero", "estado", "mensajeId", "updatedAt"])
+        && request.resource.data.numero is string
+        && request.resource.data.numero == numberId
+        && request.resource.data.estado == "pendiente"
+        && request.resource.data.mensajeId is string
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validPrivateReservation(messageId) {
+      return request.resource.data.keys().hasOnly(["numero", "nombre", "telefono", "estado", "mensajeId", "fechaReserva", "updatedAt"])
+        && request.resource.data.numero is string
+        && request.resource.data.nombre is string
+        && request.resource.data.telefono is string
+        && request.resource.data.estado == "pendiente"
+        && request.resource.data.mensajeId == messageId
+        && request.resource.data.fechaReserva is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validMessage(messageId) {
+      return request.resource.data.keys().hasOnly(["numero", "nombre", "telefono", "estado", "mensajeId", "fechaReserva", "updatedAt", "mensaje", "createdAt"])
+        && request.resource.data.numero is string
+        && request.resource.data.nombre is string
+        && request.resource.data.telefono is string
+        && request.resource.data.estado == "pendiente"
+        && request.resource.data.mensajeId == messageId
+        && request.resource.data.mensaje is string
+        && request.resource.data.fechaReserva is timestamp
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    // Solo expone el estado de cada número. No contiene nombre ni teléfono.
+    match /numeros/{numberId} {
+      allow read: if true;
+      allow create: if validNumberState(numberId)
+        && !exists(/databases/$(database)/documents/numeros/$(numberId))
+        && getAfter(/databases/$(database)/documents/mensajes/$(request.resource.data.mensajeId)).data.numero == numberId;
+      allow update, delete: if isAdmin();
+    }
+
+    // Datos privados del participante.
+    match /reservas/{messageId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if validPrivateReservation(messageId)
+        && getAfter(/databases/$(database)/documents/numeros/$(request.resource.data.numero)).data.mensajeId == messageId;
+    }
+
+    // Bandeja de mensajes recibidos. Solo el administrador puede leerla.
+    match /mensajes/{messageId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if validMessage(messageId)
+        && getAfter(/databases/$(database)/documents/numeros/$(request.resource.data.numero)).data.mensajeId == messageId
+        && getAfter(/databases/$(database)/documents/reservas/$(messageId)).data.mensajeId == messageId;
+    }
+  }
+}

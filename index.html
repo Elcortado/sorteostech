@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>SORTEOS TECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demo" class="demo hide">⚠️ MODO DEMO: los datos se guardan solo en este navegador.</div>
+
+  <header class="site-header">
+    <p class="brand">SORTEOS<b>TECH</b></p>
+    <p class="brand-sub">Números de la suerte</p>
+  </header>
+
+  <main id="pub" class="wrap">
+    <h1 class="section-title">⚡ ELEGÍ TU NÚMERO DE LA SUERTE ⚡</h1>
+    <p class="sub">Tocá un número disponible para reservarlo</p>
+    <div id="cont" class="counters" aria-live="polite"></div>
+    <div id="fil" class="filters" aria-label="Filtros de números"></div>
+    <div id="board" class="board"></div>
+  </main>
+
+  <main id="adm" class="wrap hide">
+    <div class="admin-heading">
+      <div>
+        <p class="eyebrow">ADMINISTRACIÓN</p>
+        <h1 class="section-title left">PANEL DE CONTROL</h1>
+      </div>
+      <button id="salir" class="btn outline compact">Cerrar sesión</button>
+    </div>
+
+    <div id="res" class="summary"></div>
+    <section class="panel-card">
+      <div class="panel-title">
+        <div>
+          <h2>Mensajes recibidos</h2>
+          <p>Acá queda guardada cada selección de número.</p>
+        </div>
+        <span id="message-count" class="message-count">0</span>
+      </div>
+      <div class="admin-tools">
+        <div id="afil" class="filters left-filters"></div>
+        <input id="q" class="search" placeholder="Buscar número, nombre o teléfono" autocomplete="off">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Número</th><th>Mensaje guardado</th><th>Nombre</th><th>Teléfono</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty-messages" class="empty hide">Todavía no hay mensajes guardados.</p>
+    </section>
+  </main>
+
+  <footer>© SORTEOS TECH ⚡<br><button id="adminBtn" class="admin-link">Acceso administrador</button></footer>
+
+  <a id="wa" class="floating-wa" target="_blank" rel="noopener" aria-label="Abrir WhatsApp"></a>
+  <div id="mod" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="box" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
