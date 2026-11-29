@@ -17,7 +17,7 @@ const DEMO_ADMIN_PASS = "admin123";
 
 const $ = selector => document.querySelector(selector);
 const ids = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0"));
-const isDemo = firebaseConfig.apiKey === "PEGAR_AQUI";
+const isDemo = firebaseConfig.apiKey === "AIzaSyCWgER1mTsX_JUPrztYOGIt03mDkd133nw";
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
