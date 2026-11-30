@@ -13,6 +13,7 @@ const firebaseConfig = {
 const ADMIN_UID = "4f3HfCiTvqdxM7fHCE9P6kDdxUw1";
 const PRECIO = 800;
 const MI_WHATSAPP = "+5493624216834";
+const ALIAS_TRANSFERENCIA = "alejandrobermudez.mp";
 const DEMO_ADMIN_PASS = "admin123";
 const PRODUCTO = {
   badge: "PRODUCTO A SORTEAR",
@@ -132,7 +133,7 @@ function renderAdmin() {
     const confirmed = message.estado === "confirmado";
     const text = confirmed
       ? `Hola ${message.nombre}, tu número ${message.numero} quedó CONFIRMADO en SORTEOS TECH. ¡Mucha suerte! ⚡`
-      : `Hola ${message.nombre}, recibimos tu reserva del número ${message.numero} en SORTEOS TECH. Te escribimos para confirmar el pago.`;
+      : `Hola ${message.nombre}, recibimos tu reserva del número ${message.numero} en SORTEOS TECH.\n\nPara confirmar el número, realizá la transferencia al siguiente alias:\n${ALIAS_TRANSFERENCIA}\n\nEl número queda confirmado al realizarse la transferencia. Enviá el comprobante a este mismo número.`;
     const confirmButton = confirmed ? "" : `<button class="action confirm" data-action="confirm" data-id="${escapeHtml(message.id)}" data-number="${message.numero}">✔ Confirmar</button>`;
     return `<tr>
       <td class="number">${escapeHtml(message.numero)}</td>
