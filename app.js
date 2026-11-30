@@ -133,7 +133,7 @@ function renderAdmin() {
     const confirmed = message.estado === "confirmado";
     const text = confirmed
       ? `Hola ${message.nombre}, tu número ${message.numero} quedó CONFIRMADO en SORTEOS TECH. ¡Mucha suerte! ⚡`
-      : `Hola ${message.nombre}, recibimos tu reserva del número ${message.numero} en SORTEOS TECH.\n\nPara confirmar el número, realizá la transferencia al siguiente alias:\n${ALIAS_TRANSFERENCIA}\n\nEl número queda confirmado al realizarse la transferencia. Enviá el comprobante a este mismo número.`;
+      : `Muchas Gracias por participar! Para confirmar el número, realizá la transferencia al siguiente alias:\n${ALIAS_TRANSFERENCIA}\n\nEl número queda confirmado al realizarse la transferencia.\nEnviá el comprobante a este mismo número.`;
     const confirmButton = confirmed ? "" : `<button class="action confirm" data-action="confirm" data-id="${escapeHtml(message.id)}" data-number="${message.numero}">✔ Confirmar</button>`;
     return `<tr>
       <td class="number">${escapeHtml(message.numero)}</td>
