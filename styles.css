@@ -60,14 +60,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .filters { margin-bottom: 16px; }
 .filter { padding: 8px 13px; color: #fff; background: #000; border: 1px solid #4b4b4b; border-radius: 8px; cursor: pointer; font-size: .82rem; }
 .filter.active { color: #000; background: var(--green); border-color: var(--green); box-shadow: 0 0 14px var(--green); }
+.available-filter { position: relative; color: var(--green); border-color: var(--green); box-shadow: 0 0 12px rgba(124,252,0,.45); animation: availableFilterPulse 1.8s ease-in-out infinite; }
+.available-filter::after { content: ""; position: absolute; inset: -2px; border: 1px solid rgba(124,252,0,.8); border-radius: 8px; animation: availableFilterRing 1.8s ease-out infinite; pointer-events: none; }
+.available-filter.active { color: #000; animation: none; }
 .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .number-card { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 2px solid; border-radius: 10px; font-size: clamp(1rem, 4.2vw, 1.5rem); transition: .15s; }
-.number-card.available { color: #fff; background: #000; border-color: var(--green); cursor: pointer; box-shadow: 0 0 6px rgba(124,252,0,.35); }
-.number-card.available:hover, .number-card.available:focus-visible { outline: 0; transform: scale(1.07); box-shadow: 0 0 18px var(--green), inset 0 0 12px rgba(124,252,0,.4); }
+.number-card.available { position: relative; overflow: hidden; color: #fff; background: #000; border-color: var(--green); cursor: pointer; box-shadow: 0 0 9px rgba(124,252,0,.55), inset 0 0 8px rgba(124,252,0,.08); animation: availableCardPulse 2.4s ease-in-out infinite; }
+.number-card.available::after { content: ""; position: absolute; top: -20%; left: -80%; width: 42%; height: 140%; transform: rotate(24deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent); animation: availableShine 3.8s ease-in-out infinite; pointer-events: none; }
+.number-card.available:hover, .number-card.available:focus-visible { outline: 0; transform: scale(1.07); animation: none; box-shadow: 0 0 22px var(--green), inset 0 0 14px rgba(124,252,0,.45); }
 .number-card.pending { color: #888; background: #1d1d1d; border-color: #333; opacity: .65; }
 .number-card.confirmed { color: #000; background: var(--green); border-color: var(--green); box-shadow: 0 0 12px rgba(124,252,0,.6); }
 .number-card small { margin-top: 2px; font: 700 .55rem Rajdhani, sans-serif; letter-spacing: .5px; text-transform: uppercase; }
 .board-message { grid-column: 1 / -1; }
+@keyframes availableFilterPulse { 0%, 100% { box-shadow: 0 0 8px rgba(124,252,0,.35); } 50% { box-shadow: 0 0 21px rgba(124,252,0,.85); } }
+@keyframes availableFilterRing { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.16); } }
+@keyframes availableCardPulse { 0%, 100% { box-shadow: 0 0 7px rgba(124,252,0,.42), inset 0 0 8px rgba(124,252,0,.06); } 50% { box-shadow: 0 0 16px rgba(124,252,0,.78), inset 0 0 12px rgba(124,252,0,.15); } }
+@keyframes availableShine { 0%, 48% { left: -80%; } 72%, 100% { left: 140%; } }
 
 .admin-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 14px 0 18px; }
 .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }

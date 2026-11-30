@@ -81,7 +81,7 @@ function renderPublic() {
   document.querySelectorAll("#fil .filter").forEach(button => button.classList.toggle("active", button.dataset.filter === filtro));
   $("#board").innerHTML = ids.filter(id => filtro === "todos" || estadoDe(id) === filtro).map(id => {
     const state = estadoDe(id);
-    if (state === "disponible") return `<button class="number-card available" data-id="${id}" aria-label="Reservar número ${id}"><span class="number">${id}</span></button>`;
+    if (state === "disponible") return `<button class="number-card available" data-id="${id}" aria-label="Reservar número ${id}"><span class="number">${id}</span><small>Disponible</small></button>`;
     const text = state === "pendiente" ? "Reservado" : "Confirmado";
     return `<div class="number-card ${state === "pendiente" ? "pending" : "confirmed"}"><span class="number">${id}</span><small>${text}</small></div>`;
   }).join("") || '<p class="sub board-message">No hay números en esta categoría.</p>';
@@ -151,8 +151,8 @@ function renderAdmin() {
 }
 function renderAll() { renderPublic(); renderAdmin(); }
 
-const filters = [["todos", "Todos"], ["disponible", "Disponibles"], ["pendiente", "Reservados"], ["confirmado", "Confirmados"]];
-$("#fil").innerHTML = filters.map(([key, label]) => `<button class="filter" data-filter="${key}">${label}</button>`).join("");
+const filters = [["todos", "Todos"], ["disponible", "Disponibles"]];
+$("#fil").innerHTML = filters.map(([key, label]) => `<button class="filter ${key === "disponible" ? "available-filter" : ""}" data-filter="${key}">${label}</button>`).join("");
 $("#fil").addEventListener("click", event => { if (event.target.dataset.filter) { filtro = event.target.dataset.filter; renderPublic(); } });
 const adminFilters = [["todos", "Todos"], ["pendiente", "Pendientes"], ["confirmado", "Confirmados"]];
 $("#afil").innerHTML = adminFilters.map(([key, label]) => `<button class="filter" data-filter="${key}">${label}</button>`).join("");
