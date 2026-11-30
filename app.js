@@ -206,9 +206,7 @@ function renderAdmin() {
   $("#tbody").innerHTML = rows
     .map((message) => {
       const confirmed = message.estado === "confirmado";
-      const text = confirmed
-        ? `Hola ${message.nombre}, tu número ${message.numero} quedó CONFIRMADO en SORTEOS TECH. ¡Mucha suerte! ⚡`
-        : `Muchas Gracias por participar! Para confirmar el número, realizá la transferencia al siguiente alias:\n${ALIAS_TRANSFERENCIA}\n\nEl número queda confirmado al realizarse la transferencia.\nEnviá el comprobante a este mismo número.`;
+      const text = `Hola ${message.nombre}! El número ${message.numero} quedó reservado para vos.\n\nPara confirmarlo realizá la transferencia al siguiente alias: ${ALIAS_TRANSFERENCIA}\n\nEnviá el comprobante a este número y ya estás participando. ¡Mucha suerte!`;
       const confirmButton = confirmed
         ? ""
         : `<button class="action confirm" data-action="confirm" data-id="${escapeHtml(message.id)}" data-number="${message.numero}">✔ Confirmar</button>`;
