@@ -125,6 +125,8 @@ input { width: 100%; padding: 12px; color: #fff; background: #000; border: 1px s
 .error { min-height: 1.3em; margin-top: 8px; color: var(--red); font-weight: 700; }
 .success { font-size: 1.1rem; line-height: 1.5; }
 footer { padding: 26px 16px 80px; color: #777; text-align: center; }
+.developer-credit { margin-top: 7px; color: #666; font-size: .85rem; letter-spacing: .4px; }
+.developer-credit span { color: var(--green); text-shadow: 0 0 8px rgba(124,252,0,.45); }
 .admin-link { margin-top: 6px; color: #555; background: none; border: 0; cursor: pointer; }
 .floating-wa { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; color: #fff; background: var(--wa); border-radius: 50%; box-shadow: 0 0 20px rgba(37,211,102,.8); }
 .floating-wa svg { width: 32px; height: 32px; }
