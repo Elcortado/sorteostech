@@ -11,14 +11,30 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="demo" class="demo hide">⚠️ MODO DEMO: los datos se guardan solo en este navegador.</div>
 
   <header class="site-header">
     <p class="brand">SORTEOS<b>TECH</b></p>
-    <p class="brand-sub">Números de la suerte</p>
+    <p class="brand-sub">Apostá poco, ganá tecnología de primera</p>
   </header>
 
   <main id="pub" class="wrap">
+    <section class="product-hero" aria-labelledby="product-title">
+      <div class="hero-media">
+        <img id="product-image" src="assets/producto.jpg" alt="Producto destacado">
+        <div id="hero-fallback" class="hero-fallback hide" aria-hidden="true">⚡</div>
+        <span class="hero-glow"></span>
+      </div>
+      <div class="hero-copy">
+        <span id="product-badge" class="hero-badge">PRODUCTO A SORTEAR</span>
+        <h1 id="product-title">COMBO CARGADOR ULTRA RÁPIDO + CABLE </h1>
+        <p id="product-description">Participá por este producto exclusivo eligiendo tu número de la suerte.</p>
+        <div class="hero-details">
+          <span id="product-price" class="hero-price">$800</span>
+          <span class="hero-note">Un número = una oportunidad</span>
+        </div>
+        <a class="hero-cta" href="#board">ELEGIR MI NÚMERO <span>↓</span></a>
+      </div>
+    </section>
     <h1 class="section-title">⚡ ELEGÍ TU NÚMERO DE LA SUERTE ⚡</h1>
     <p class="sub">Tocá un número disponible para reservarlo</p>
     <div id="cont" class="counters" aria-live="polite"></div>
@@ -55,7 +71,16 @@
       </div>
       <div class="admin-tools">
         <div id="afil" class="filters left-filters"></div>
-        <input id="q" class="search" placeholder="Buscar número, nombre o teléfono" autocomplete="off">
+        <div class="admin-sort-tools">
+          <select id="sort-messages" class="search" aria-label="Ordenar reservas">
+            <option value="number-asc">Número: menor a mayor</option>
+            <option value="number-desc">Número: mayor a menor</option>
+            <option value="date-desc">Fecha: más recientes</option>
+            <option value="date-asc">Fecha: más antiguos</option>
+          </select>
+          <input id="day-filter" class="search" type="date" aria-label="Filtrar por día" title="Filtrar por día">
+          <input id="q" class="search" placeholder="Buscar número, nombre o teléfono" autocomplete="off">
+        </div>
       </div>
       <div class="table-wrap">
         <table>

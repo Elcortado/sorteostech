@@ -12,8 +12,14 @@ const firebaseConfig = {
 };
 const ADMIN_UID = "4f3HfCiTvqdxM7fHCE9P6kDdxUw1";
 const PRECIO = 800;
-const MI_WHATSAPP = "5493624216834";
+const MI_WHATSAPP = "+5493624216834";
 const DEMO_ADMIN_PASS = "admin123";
+const PRODUCTO = {
+  badge: "PRODUCTO A SORTEAR",
+  nombre: "COMBO CARGADOR ULTRA RÁPIDO + CABLE",
+  descripcion: "El número ganador se define por el sorteo de la Quiniela Chaqueña Nocturna del sábado 05/12",
+  imagen: "imagen.jpg"
+};
 
 const $ = selector => document.querySelector(selector);
 const ids = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0"));
@@ -40,6 +46,8 @@ let mensajes = [];
 let reservas = {};
 let filtro = "todos";
 let adminFiltro = "todos";
+let sortMode = "number-asc";
+let dayFilter = "";
 let adminOk = false;
 let stopAdminListeners = null;
 
@@ -48,6 +56,19 @@ const counts = () => ids.reduce((result, id) => {
   result[estadoDe(id)] += 1;
   return result;
 }, { disponible: 0, pendiente: 0, confirmado: 0 });
+
+function renderProductHero() {
+  $("#product-badge").textContent = PRODUCTO.badge;
+  $("#product-title").textContent = PRODUCTO.nombre;
+  $("#product-description").textContent = PRODUCTO.descripcion;
+  $("#product-price").textContent = `$${PRECIO.toLocaleString("es-AR")}`;
+  const image = $("#product-image");
+  image.addEventListener("error", () => {
+    image.classList.add("hide");
+    $("#hero-fallback").classList.remove("hide");
+  }, { once: true });
+  image.src = PRODUCTO.imagen;
+}
 
 function showModal(content) { $("#box").innerHTML = content; $("#mod").classList.remove("hide"); }
 function closeModal() { $("#mod").classList.add("hide"); }
@@ -66,27 +87,45 @@ function renderPublic() {
   }).join("") || '<p class="sub board-message">No hay números en esta categoría.</p>';
 }
 
+const reservationDate = row => dateValue(row.createdAt || row.fechaReserva);
+const localDayKey = value => {
+  const date = dateValue(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+};
+const sortReservations = rows => rows.sort((a, b) => {
+  if (sortMode === "number-asc" || sortMode === "number-desc") {
+    const difference = Number(a.numero) - Number(b.numero);
+    return sortMode === "number-asc" ? difference : -difference;
+  }
+  const difference = reservationDate(b).getTime() - reservationDate(a).getTime();
+  return sortMode === "date-desc" ? difference : -difference;
+});
+
 function renderAdmin() {
   if (!adminOk) return;
   const count = counts();
   $("#res").innerHTML = `<div>Confirmados<b>${count.confirmado}</b></div><div>Pendientes<b>${count.pendiente}</b></div><div>Disponibles<b>${count.disponible}</b></div><div>Recaudación<b>$${(count.confirmado * PRECIO).toLocaleString("es-AR")}</b></div>`;
-  const reserved = ids.filter(id => estadoDe(id) !== "disponible");
-  $("#reserved-numbers").innerHTML = reserved.length
-    ? reserved.map(id => `<div class="reserved-number ${estadoDe(id) === "confirmado" ? "confirmed" : ""}"><span class="number">${id}</span><small>${estadoDe(id) === "confirmado" ? "Confirmado" : "Reservado"}</small></div>`).join("")
-    : '<p class="empty">Todavía no hay números reservados.</p>';
   $("#message-count").textContent = mensajes.length;
   document.querySelectorAll("#afil .filter").forEach(button => button.classList.toggle("active", button.dataset.filter === adminFiltro));
 
-  const query = $("#q").value.trim().toLowerCase();
-  const rows = mensajes.map(message => {
+  const reservationRows = mensajes.map(message => {
     const reservation = reservas[message.id] || {};
     const number = String(message.numero ?? reservation.numero ?? "").padStart(2, "0");
     const state = estadoDe(number) === "disponible" ? message.estado : estadoDe(number);
     return { ...message, ...reservation, numero: number, estado: state };
-  }).filter(message => {
+  }).filter(message => !dayFilter || localDayKey(reservationDate(message)) === dayFilter);
+
+  const reservedRows = sortReservations(reservationRows.filter(message => message.estado !== "disponible"));
+  $("#reserved-numbers").innerHTML = reservedRows.length
+    ? reservedRows.map(message => `<div class="reserved-number ${message.estado === "confirmado" ? "confirmed" : ""}"><span class="number">${escapeHtml(message.numero)}</span><small>${message.estado === "confirmado" ? "Confirmado" : "Reservado"}</small></div>`).join("")
+    : '<p class="empty">No hay números reservados para este filtro.</p>';
+
+  const query = $("#q").value.trim().toLowerCase();
+  const rows = sortReservations(reservationRows.filter(message => {
     const searchable = `${message.numero} ${message.nombre} ${message.telefono}`.toLowerCase();
     return (adminFiltro === "todos" || message.estado === adminFiltro) && (!query || searchable.includes(query));
-  }).sort((a, b) => dateValue(b.createdAt || b.fechaReserva) - dateValue(a.createdAt || a.fechaReserva));
+  }));
 
   $("#empty-messages").classList.toggle("hide", rows.length > 0);
   $("#tbody").innerHTML = rows.map(message => {
@@ -119,6 +158,8 @@ const adminFilters = [["todos", "Todos"], ["pendiente", "Pendientes"], ["confirm
 $("#afil").innerHTML = adminFilters.map(([key, label]) => `<button class="filter" data-filter="${key}">${label}</button>`).join("");
 $("#afil").addEventListener("click", event => { if (event.target.dataset.filter) { adminFiltro = event.target.dataset.filter; renderAdmin(); } });
 $("#q").addEventListener("input", renderAdmin);
+$("#sort-messages").addEventListener("change", event => { sortMode = event.target.value; renderAdmin(); });
+$("#day-filter").addEventListener("change", event => { dayFilter = event.target.value; renderAdmin(); });
 $("#board").addEventListener("click", event => { const button = event.target.closest(".available"); if (button) openReservation(button.dataset.id); });
 
 function openReservation(number) {
@@ -286,5 +327,6 @@ if (isDemo) {
 
 $("#wa").href = `https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre SORTEOS TECH")}`;
 $("#wa").innerHTML = WA_ICON;
+renderProductHero();
 api.listenNumbers(value => { numeros = value || {}; renderAll(); });
 renderAll();
